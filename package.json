@@ -1,0 +1,30 @@
+{
+  "name": "cypress-cucumber-challenge-2025",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA Automation Challenge - Cypress + Cucumber + Mochawesome",
+  "scripts": {
+    "test": "cypress run",
+    "test:chrome": "cypress run --browser chrome",
+    "test:firefox": "cypress run --browser firefox",
+    "test:headed": "cypress run --headed --browser chrome",
+    "open": "cypress open",
+    "report:merge": "npx mochawesome-merge cypress/reports/.jsons/*.json > cypress/reports/mochawesome.json",
+    "report:html": "npx marge ./cypress/reports/mochawesome.json --reportDir ./cypress/reports --inline --reportFilename mochawesome",
+    "report": "npm run report:merge && npm run report:html",
+    "clean:reports": "node scripts/cleanReports.js",
+    "test:report": "npm run clean:reports && cypress run && npm run report:merge && npm run report:html"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.1.2",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.2",
+    "cypress": "^13.15.0",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
